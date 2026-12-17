@@ -314,14 +314,15 @@ the month so far.
     yard db query "select name, created_at from properties"
 
 Nothing serves a draft release, so pushing is safe to repeat. Migrations
-apply themselves at deploy. To try a release before anyone else sees it:
+apply themselves at deploy. To try a release before anyone else sees it, give
+a sandbox a channel of its own (a second channel needs Pro):
 
+    yard channels create Preview
     yard sandbox create preview
-    yard sandbox pin                            hold the project on what it serves
-    yard releases publish <tag>
-    yard sandbox pin <tag> --sandbox preview
-    yard service open --sandbox preview         team-only URL
-    yard sandbox unpin                          go live
+    yard sandbox channel Preview --sandbox preview
+    yard releases publish <tag> --channel Preview
+    yard service open --sandbox preview              team-only URL
+    yard channels deploy <tag> --channel Production  go live
 
 A sandbox has its own database, its own property rooms and its own
 simulated commerce, so the Landlord trial and checkout can be tried there end
