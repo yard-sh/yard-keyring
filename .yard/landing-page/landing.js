@@ -218,7 +218,7 @@
   /* ------------------------------------------------------------ pricing */
 
   // The Landlord card is built from the project's own tiers, so the page
-  // never carries a tier id or a price of its own; the copy in the HTML is
+  // never carries a tier key or a price of its own; the copy in the HTML is
   // the fallback when window.yard.project isn't there (a local preview
   // without project data). The Tenant card is not a tier: tenants just sign in.
   function money(cents) {
@@ -255,13 +255,13 @@
       );
     }
 
-    if (tier.id) buy.dataset.tierId = tier.id;
+    buy.dataset.tier = tier.key;
 
     // Trials are per tier: the button only appears when this tier has one,
     // and it names this tier so the redirect starts the right trial.
     var trial = document.getElementById("trialBtn");
     if (tier.free_trial && tier.free_trial.enabled) {
-      if (tier.id) trial.dataset.tierId = tier.id;
+      trial.dataset.tier = tier.key;
       trial.textContent =
         "Start a " +
         tier.free_trial.days +
