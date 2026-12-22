@@ -2,7 +2,7 @@
 //
 // Who is looking comes from Yard Auth, never from code in this repo. One
 // session covers the page and every service of the project:
-//   app/__yard/auth/me                always 200: { authenticated, user_id, email, ... }
+//   app/__yard/auth/me                always 200: { authenticated, id, email, ... }
 //   app/api/me                        the app's own profile: name, properties, leases
 //   __yard/auth/logout?return=/       ends the Keyring session, not the Yard
 //                                     account, and comes back to this page
@@ -107,7 +107,7 @@
     // The app's own profile: the name people see, and which portals apply.
     var profile = await getJSON(new URL("api/me", APP));
     return {
-      id: session.user_id || "",
+      id: session.id || "",
       name: (profile && profile.name) || (session.email ? session.email.split("@")[0] : "") || "you",
       email: session.email || "",
       entitlement: session.entitlement || "none",

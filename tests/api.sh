@@ -62,7 +62,7 @@ check() {
 
 # user_id <persona>: the user id yard dev stamps for the persona.
 user_id() {
-  curl -s -H "Cookie: yard_dev_identity=$1" "$BASE/__yard/auth/me" | jq -r .user_id
+  curl -s -H "Cookie: yard_dev_identity=$1" "$BASE/__yard/auth/me" | jq -r .id
 }
 
 # sql <query>: the first column of the first row, from the local database.
