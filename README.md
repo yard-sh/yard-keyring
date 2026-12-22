@@ -84,7 +84,7 @@ are the people on a running lease there. Anything you're not part of answers
 socket route, `GET api/properties/:id/ws`, does the same check, strips any
 client-sent `X-Keyring-*` headers, stamps trusted ones (role, leases, name)
 and forwards the upgrade. The room trusts `X-Keyring-*` the way it trusts
-`X-Yard-*`. The edge honors the session only for requests from the project's
+`Yard-*`. The edge honors the session only for requests from the project's
 own pages, so a socket opened from any other site arrives signed out and is
 turned away.
 
@@ -94,7 +94,7 @@ theirs and the Landlord plan to be live: a team member, or an `active` or
 a trial ends unconverted (it needs no card, so many will), the landlord keeps
 everything, read-only, and their tenants notice nothing. The tier's key,
 `landlord`, is the `LANDLORD_TIER` constant, matched against
-`X-Yard-Tier-Key`. Renaming the tier changes nothing; change its `key` in
+`Yard-Tier-Key`. Renaming the tier changes nothing; change its `key` in
 `settings.json` and the constant together. The app re-reads `api/me` when the
 window regains focus, because the edge caches entitlement for up to a minute
 and pushes nothing.
@@ -205,7 +205,7 @@ at `http://localhost:9875/keyring/app/`. The migration is applied to a local
 database, and property rooms are stored under `.yard/dev/rooms/`.
 
 There is no sign-up screen and no login code in this repo: Yard Auth signs
-people in and hands the service trusted `X-Yard-*` headers. Locally, a
+people in and hands the service trusted `Yard-*` headers. Locally, a
 **persona** stands in for it, and each persona is a different person:
 
 | Persona         | Who they are                                                   |

@@ -3,9 +3,9 @@
 // No ports, no listen(): Yard runs this as a fetch handler. Requests arrive
 // with the app path rooted at "/" and, for signed-in visitors, trusted
 // identity headers the edge verified:
-//   X-Yard-User-Id, X-Yard-Email, X-Yard-Entitlement, X-Yard-Tier,
-//   X-Yard-Tier-Key, X-Yard-Sandbox
-// Clients can never spoof these: the edge strips inbound X-Yard-* first, and
+//   Yard-User-Id, Yard-Email, Yard-Entitlement, Yard-Tier-Name,
+//   Yard-Tier-Key, Yard-Sandbox
+// Clients can never spoof these: the edge strips inbound Yard-* first, and
 // `yard dev` stamps the same headers locally from the persona you pick.
 //
 // Two things live in this file. The default export is the fetch handler:
@@ -134,7 +134,7 @@ export default {
           method: request.method,
           path: redactPath(url.pathname),
           status: response.status,
-          user: shortId(request.headers.get("X-Yard-User-Id")),
+          user: shortId(request.headers.get("Yard-User-Id")),
           ms: Date.now() - started,
         });
         return response;
@@ -153,7 +153,7 @@ export default {
 
 async function handleAPI(request, env, url) {
   // The access gate normally guarantees the header; this is the backstop.
-  const user = request.headers.get("X-Yard-User-Id");
+  const user = request.headers.get("Yard-User-Id");
   const method = request.method;
   if (!user) {
     log("auth.rejected", { method, path: redactPath(url.pathname) });
@@ -267,18 +267,18 @@ async function handleAPI(request, env, url) {
 // project), or a live subscription or trial of the Landlord tier. Checking
 // the tier key means a tier added later never unlocks them by accident.
 function landlordPlan(headers) {
-  const entitlement = headers.get("X-Yard-Entitlement") || "none";
+  const entitlement = headers.get("Yard-Entitlement") || "none";
   if (entitlement === "team") return true;
   if (entitlement !== "active" && entitlement !== "trial") return false;
-  return headers.get("X-Yard-Tier-Key") === LANDLORD_TIER;
+  return headers.get("Yard-Tier-Key") === LANDLORD_TIER;
 }
 
 // There is no display-name header, so the first visit derives one from the
 // email and the app lets people change it. ON CONFLICT leaves name alone, so
 // a rename survives every later request.
 async function ensureUser(env, headers, user) {
-  const email = headers.get("X-Yard-Email") || "";
-  const entitlement = headers.get("X-Yard-Entitlement") || "none";
+  const email = headers.get("Yard-Email") || "";
+  const entitlement = headers.get("Yard-Entitlement") || "none";
   const row = await env.DB.prepare(
     "INSERT INTO users (id, name, email, seen_at) VALUES (?1, ?2, ?3, ?4)" +
       " ON CONFLICT(id) DO UPDATE SET email = excluded.email, seen_at = excluded.seen_at" +
@@ -1876,7 +1876,7 @@ async function postComment(c, access) {
 // The realtime route. propertyAccess already confirmed, from the database on
 // this very request, that the caller is the landlord or on a running lease
 // here. The X-Keyring-* headers are set after stripping anything a client
-// sent, so the room can trust them the way it trusts X-Yard-*. The edge
+// sent, so the room can trust them the way it trusts Yard-*. The edge
 // only signs in sockets opened from this project's own pages, so another
 // site can't open one as a signed-in visitor.
 async function connectProperty(c, access) {
@@ -2022,7 +2022,7 @@ export class Property {
 
   async join(request) {
     const h = request.headers;
-    const userId = h.get("X-Yard-User-Id") || "";
+    const userId = h.get("Yard-User-Id") || "";
     if (!userId) return new Response("sign in", { status: 401 });
     const propertyId = h.get("X-Keyring-Property") || "";
     const role = h.get("X-Keyring-Role") === LANDLORD ? LANDLORD : TENANT;
