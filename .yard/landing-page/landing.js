@@ -2,7 +2,7 @@
 //
 // Who is looking comes from Yard Auth, never from code in this repo. One
 // session covers the page and every service of the project:
-//   app/__yard/auth/me                always 200: { authenticated, id, email, ... }
+//   app/__yard/auth/me                always 200: { signed_in, id, email, ... }
 //   app/api/me                        the app's own profile: name, properties, leases
 //   __yard/auth/logout?return=/       ends the Keyring session, not the Yard
 //                                     account, and comes back to this page
@@ -102,7 +102,7 @@
     var results = await Promise.all([getJSON(new URL("__yard/auth/me", APP)), ownership()]);
     var session = results[0];
     var yardUser = results[1] && results[1].signed_in ? results[1].user : null;
-    if (!session || !session.authenticated) return null;
+    if (!session || !session.signed_in) return null;
 
     // The app's own profile: the name people see, and which portals apply.
     var profile = await getJSON(new URL("api/me", APP));
@@ -235,7 +235,7 @@
         return t.key === "landlord";
       }) ||
       tiers.find(function (t) {
-        return t.is_default;
+        return t.default;
       }) ||
       tiers[0];
     var card = document.getElementById("landlordPlan");

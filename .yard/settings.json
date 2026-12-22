@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "project_slug": "keyring",
   "ignore_files": [],
   "services": [
@@ -28,7 +28,7 @@
         "key": "landlord",
         "name": "Landlord",
         "price_cents": 5000,
-        "is_default": true,
+        "default": true,
         "pricing_model": "subscription",
         "description": "Run your buildings from one ring. Tenants never pay.",
         "features": [

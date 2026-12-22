@@ -253,8 +253,8 @@ empties the local database and rooms before every run.
 
 ## Logging
 
-    yard service logs --since 2h
-    yard service logs --since 2h | grep 'pay.'
+    yard service logs --window 2h
+    yard service logs --window 2h | grep 'pay.'
 
 Every line starts with `[keyring]` and is one event:
 
